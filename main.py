@@ -471,10 +471,13 @@ def startGame():
 
     # TODO 2 (Task 3, Part B): start the 30-second repeating timer here.
 
-    pygame.time.set_timer(pygame.USEREVENT + 1, 30000)
+    pygame.time.set_timer(pygame.USEREVENT + 1, 3000)
 
     # TODO 8 (Task 5): record the game start time and create a
     # ghosts-removed counter here.
+
+    start_time = pygame.time.get_ticks()
+    ghosts_removed = 0
 
     # Draw the grid
     for row in range(19):
@@ -603,6 +606,14 @@ def startGame():
 
         # TODO 8 (Task 5): draw survival time and ghosts removed here.
 
+        survival_time = (pygame.time.get_ticks() - start_time) // 1000
+
+        survival_text = font.render("Survival Time: " + str(survival_time), True, white)
+        screen.blit(survival_text, [10, 70])
+
+        removed_text = font.render("Ghosts Removed: " + str(ghosts_removed), True, white)
+        screen.blit(removed_text, [10, 100])
+
         if score == bll:
             doNext("Congratulations, you won!",145,all_sprites_list,block_list,monsta_list,pacman_collide,wall_list,gate)
 
@@ -613,11 +624,12 @@ def startGame():
         # happen when there are 128 or more ghosts.
         
         if len(monsta_list) >= 128:
-            doNext("Game Over", 235,all_sprites_list,block_list,monsta_list,pacman_collide,wall_list,gate)
+            doNext("Game Over", 235,all_sprites_list,block_list,monsta_list,pacman_collide,wall_list,gate, survival_time, ghosts_removed)
 
         for ghost in monsta_hit_list:
             monsta_list.remove(ghost)
             all_sprites_list.remove(ghost)
+            ghosts_removed += 1
 
             for ghost_list in ghost_instances:
                 if ghost in ghost_list:
@@ -632,7 +644,7 @@ def startGame():
 
         clock.tick(10)
 
-def doNext(message,left,all_sprites_list,block_list,monsta_list,pacman_collide,wall_list,gate):
+def doNext(message,left,all_sprites_list,block_list,monsta_list,pacman_collide,wall_list,gate,survival_time=0,ghosts_removed=0):
     while True:
         # ALL EVENT PROCESSING SHOULD GO BELOW THIS COMMENT
         for event in pygame.event.get():
@@ -660,10 +672,19 @@ def doNext(message,left,all_sprites_list,block_list,monsta_list,pacman_collide,w
         text1=font.render(message, True, white)
         screen.blit(text1, [left, 233])
 
+        
+
+        final_time_text = font.render("Survival Time: " + str(survival_time), True, white)
+        screen.blit(final_time_text, [175, 263])
+
+        final_removed_text = font.render("Ghosts Removed: " + str(ghosts_removed), True, white)
+        screen.blit(final_removed_text, [175, 293])
+
         text2=font.render("To play again, press ENTER.", True, white)
-        screen.blit(text2, [135, 303])
+        screen.blit(text2, [135, 323])
+        
         text3=font.render("To quit, press ESCAPE.", True, white)
-        screen.blit(text3, [165, 333])
+        screen.blit(text3, [165, 353])
 
         pygame.display.flip()
 
