@@ -471,7 +471,7 @@ def startGame():
 
     # TODO 2 (Task 3, Part B): start the 30-second repeating timer here.
 
-    pygame.time.set_timer(pygame.USEREVENT + 1, 3000)
+    pygame.time.set_timer(pygame.USEREVENT + 1, 30000)
 
     # TODO 8 (Task 5): record the game start time and create a
     # ghosts-removed counter here.
@@ -552,31 +552,31 @@ def startGame():
         # so every duplicated ghost moves too.
 
         for pinky in pinky_instances:
-            returned = pinky.changespeed(Pinky_directions,False,p_turn,p_steps,pl)
-            p_turn = returned[0]
-            p_steps = returned[1]
-            pinky.changespeed(Pinky_directions,False,p_turn,p_steps,pl)
+            returned = pinky.changespeed(Pinky_directions,False,pinky.turn,pinky.steps,pl)
+            pinky.turn = returned[0]
+            pinky.steps = returned[1]
+            pinky.changespeed(Pinky_directions,False,pinky.turn,pinky.steps,pl)
             pinky.update(wall_list,False)
 
         for blinky in blinky_instances:
-            returned = blinky.changespeed(Blinky_directions,False,b_turn,b_steps,bl)
-            b_turn = returned[0]
-            b_steps = returned[1]
-            blinky.changespeed(Blinky_directions,False,b_turn,b_steps,bl)
+            returned = blinky.changespeed(Blinky_directions,False,blinky.turn,blinky.steps,bl)
+            blinky.turn = returned[0]
+            blinky.steps = returned[1]
+            blinky.changespeed(Blinky_directions,False,blinky.turn,blinky.steps,bl)
             blinky.update(wall_list,False)
 
         for inky in inky_instances:
-            returned = inky.changespeed(Inky_directions,False,i_turn,i_steps,il)
-            i_turn = returned[0]
-            i_steps = returned[1]
-            inky.changespeed(Inky_directions,False,i_turn,i_steps,il)
+            returned = inky.changespeed(Inky_directions,False,inky.turn,inky.steps,il)
+            inky.turn = returned[0]
+            inky.steps = returned[1]
+            inky.changespeed(Inky_directions,False,inky.turn,inky.steps,il)
             inky.update(wall_list,False)
 
         for clyde in clyde_instances:   
-            returned = clyde.changespeed(Clyde_directions,"clyde",c_turn,c_steps,cl)
-            c_turn = returned[0]
-            c_steps = returned[1]
-            clyde.changespeed(Clyde_directions,"clyde",c_turn,c_steps,cl)
+            returned = clyde.changespeed(Clyde_directions,"clyde",clyde.turn,clyde.steps,cl)
+            clyde.turn = returned[0]
+            clyde.steps = returned[1]
+            clyde.changespeed(Clyde_directions,"clyde",clyde.turn,clyde.steps,cl)
             clyde.update(wall_list,False)
 
         # See if the Pacman block has collided with anything.
@@ -650,9 +650,11 @@ def doNext(message,left,all_sprites_list,block_list,monsta_list,pacman_collide,w
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
+                exit()
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_ESCAPE:
                     pygame.quit()
+                    exit()
                 if event.key == pygame.K_RETURN:
                     del all_sprites_list
                     del block_list
